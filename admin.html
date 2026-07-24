@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Empire | لوحة التحكم</title>
+    <link rel="icon" type="image/png" href="bg2.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="login-screen" id="loginScreen">
+        <div class="login-card glass-ultra">
+            <div class="login-icon-wrap"><div class="login-icon"><i class="fas fa-lock"></i></div></div>
+            <h2>لوحة التحكم</h2>
+            <p>أدخل كلمة المرور للوصول</p>
+            <input type="password" id="passwordInput" class="login-input" placeholder="كلمة المرور" onkeypress="if(event.key==='Enter')login()">
+            <button class="login-btn" onclick="login()"><i class="fas fa-sign-in-alt"></i> دخول</button>
+            <div class="login-error" id="loginError"></div>
+        </div>
+    </div>
+
+    <div class="dashboard" id="dashboard" style="display:none">
+        <nav class="admin-nav">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="PE" class="logo-img">
+                    <span class="logo-text">PRIME <span class="logo-accent">EMPIRE</span></span>
+                </a>
+                <div class="admin-nav-right">
+                    <a href="index.html" class="admin-back"><i class="fas fa-home"></i> الموقع</a>
+                    <button class="admin-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> خروج</button>
+                    <button class="admin-settings-btn" onclick="toggleSettingsPanel()"><i class="fas fa-cog"></i></button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="admin-section">
+            <h2 class="admin-title"><i class="fas fa-chart-bar"></i> لوحة المعلومات</h2>
+            <div class="stats-grid">
+                <div class="stat-card glass-ultra" onclick="showTab('store')">
+                    <div class="stat-card-icon" style="background:rgba(0,170,255,0.12);color:#00aaff"><i class="fas fa-box"></i></div>
+                    <div class="stat-card-num" id="statProducts">0</div>
+                    <div class="stat-card-label">منتجات</div>
+                </div>
+                <div class="stat-card glass-ultra" onclick="showTab('team')">
+                    <div class="stat-card-icon" style="background:rgba(0,255,136,0.12);color:#00ff88"><i class="fas fa-users"></i></div>
+                    <div class="stat-card-num" id="statTeam">0</div>
+                    <div class="stat-card-label">فريق</div>
+                </div>
+                <div class="stat-card glass-ultra" onclick="showTab('purchases')">
+                    <div class="stat-card-icon" style="background:rgba(0,204,255,0.12);color:#00ccff"><i class="fas fa-shopping-cart"></i></div>
+                    <div class="stat-card-num" id="statPurchases">0</div>
+                    <div class="stat-card-label">مشتريات</div>
+                </div>
+                <div class="stat-card glass-ultra stat-card-money" onclick="showTab('purchases')">
+                    <div class="stat-card-icon" style="background:rgba(0,255,136,0.12);color:#00ff88"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="stat-card-num" id="statRevenue">$0</div>
+                    <div class="stat-card-label">الإيرادات</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="admin-section admin-panel" id="panel-store" style="display:none">
+            <h2 class="admin-title"><i class="fas fa-store"></i> إدارة المتجر</h2>
+            <div class="admin-form glass-ultra">
+                <h3>إضافة منتج جديد</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>اسم المنتج</label><input type="text" id="itemName" placeholder="اسم المنتج"></div>
+                    <div class="form-group"><label>الوصف</label><input type="text" id="itemDesc" placeholder="وصف المنتج"></div>
+                    <div class="form-group"><label>السعر</label><input type="text" id="itemPrice" placeholder="5$"></div>
+                    <div class="form-group"><label>الأيقونة</label><input type="text" id="itemIcon" placeholder="fas fa-crown"></div>
+                    <div class="form-group full-width"><label>رابط الصورة</label><input type="text" id="itemImage" placeholder="https://..."></div>
+                </div>
+                <button class="form-btn" onclick="addStoreItem()"><i class="fas fa-plus"></i> إضافة</button>
+            </div>
+            <div class="admin-list" id="storeList"></div>
+        </div>
+
+        <div class="admin-section admin-panel" id="panel-team" style="display:none">
+            <h2 class="admin-title"><i class="fas fa-users"></i> إدارة الفريق</h2>
+            <div class="admin-form glass-ultra">
+                <h3>إضافة عضو جديد</h3>
+                <div class="form-grid">
+                    <div class="form-group"><label>الاسم</label><input type="text" id="teamName" placeholder="اسم العضو"></div>
+                    <div class="form-group"><label>الدور</label><input type="text" id="teamRole" placeholder="Admin"></div>
+                    <div class="form-group"><label>لون الدور</label><input type="color" id="teamRoleColor" value="#00aaff"></div>
+                    <div class="form-group"><label>الرتبة</label>
+                        <select id="teamTier"><option value="1">1 - المالك</option><option value="2">2 - المؤسس</option><option value="3">3 - المدير</option><option value="4">4 - الشريك</option><option value="5" selected>5 - الإدارة</option></select>
+                    </div>
+                    <div class="form-group"><label>الوصف</label><input type="text" id="teamDesc" placeholder="وصف"></div>
+                    <div class="form-group full-width"><label>رابط الأفاتار</label><input type="text" id="teamAvatar" placeholder="https://..."></div>
+                </div>
+                <button class="form-btn" onclick="addTeamMember()"><i class="fas fa-plus"></i> إضافة</button>
+            </div>
+            <div class="admin-list" id="teamList"></div>
+        </div>
+
+        <div class="admin-section admin-panel" id="panel-purchases" style="display:none">
+            <h2 class="admin-title"><i class="fas fa-shopping-cart"></i> سجل المشتريات</h2>
+            <div class="admin-list" id="purchasesList"></div>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel">
+            <div class="settings-panel-header">
+                <h3><i class="fas fa-cog"></i> الإعدادات</h3>
+                <button class="settings-close" onclick="toggleSettingsPanel()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="settings-panel-body">
+                <div class="form-group"><label>عنوان السيرفر</label><input type="text" id="serverIP" placeholder="xlzp7qx"></div>
+                <div class="form-group"><label>رابط الديسكورد</label><input type="text" id="discordLink" placeholder="https://discord.gg/prm"></div>
+                <div class="form-group"><label>PayPal Client ID</label><input type="text" id="paypalClientId" placeholder="معرف عميل PayPal"></div>
+                <div class="form-group"><label>كلمة المرور الجديدة</label><input type="password" id="newPassword" placeholder="8 أحرف على الأقل"></div>
+                <div class="form-group"><label>تأكيد كلمة المرور</label><input type="password" id="confirmPassword" placeholder="أعد الإدخال"></div>
+                <button class="form-btn" onclick="saveSettings()" style="width:100%"><i class="fas fa-save"></i> حفظ</button>
+            </div>
+        </div>
+        <div class="settings-overlay" id="settingsOverlay" onclick="toggleSettingsPanel()"></div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <script src="js/admin.js"></script>
+</body>
+</html>

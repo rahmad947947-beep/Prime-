@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Empire | أفضل سيرفر رول بلاي عربي</title>
+    <meta name="description" content="Prime Empire | أفضل سيرفر رول بلاي عربي في Fivem">
+    <link rel="icon" type="image/png" href="bg2.png">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+    <div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+    <div class="particles" id="particles"></div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="logo.png" alt="Prime Empire" class="logo-img">
+                <span class="logo-text">PRIME <span class="logo-accent">EMPIRE</span></span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home">الرئيسية</a>
+                <a href="#features">المميزات</a>
+                <a href="#store">المتجر</a>
+                <a href="#team">الفريق</a>
+                <a href="#rules">القوانين</a>
+                <a href="admin.html" class="nav-admin-btn"><i class="fas fa-cog"></i> التحكم</a>
+            </div>
+            <button class="mobile-toggle" id="mobileToggle" onclick="toggleMobileMenu()"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge glass-ultra"><i class="fas fa-crown"></i> أفضل سيرفر رول بلاي عربي</div>
+            <h1 class="hero-title">
+                <span class="title-line-1">PRIME</span>
+                <span class="title-line-2">EMPIRE</span>
+            </h1>
+            <p class="hero-desc">عالم مفتوح من المغامرات والقصص — انضم الآن وكن جزءاً من أكبر مجتمع رول بلاي عربي في Fivem</p>
+            <div class="hero-actions">
+                <a href="https://discord.gg/prm" target="_blank" class="btn btn-discord"><i class="fab fa-discord"></i> انضم عبر الدسورد</a>
+                <button class="btn btn-ip" onclick="copyIP()"><i class="fas fa-copy"></i> نسخ عنوان السيرفر</button>
+                <a href="#store" class="btn btn-store"><i class="fas fa-shopping-bag"></i> تصفح المتجر</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge glass-ultra"><i class="fas fa-star"></i> لماذا نحن</div>
+                <h2 class="section-title">اكتشف المميزات</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card glass-ultra">
+                    <div class="feature-icon"><i class="fas fa-crosshairs"></i></div>
+                    <h3>رول بلاي واقعي</h3>
+                    <p>تجربة حياة واقعية متكاملة مع أنظمة متقدمة وقصص مشوقة</p>
+                </div>
+                <div class="feature-card glass-ultra">
+                    <div class="feature-icon"><i class="fas fa-earth-americas"></i></div>
+                    <h3>عالم مفتوح</h3>
+                    <p>خريطة ضخمة مليئة بالمناطق والأماكن الجديدة لاستكشافها</p>
+                </div>
+                <div class="feature-card glass-ultra">
+                    <div class="feature-icon"><i class="fas fa-users"></i></div>
+                    <h3>مجتمع ضخم</h3>
+                    <p>أكثر من <strong>1130</strong> عضو في الديسكورد وآلاف اللاعبين النشطين</p>
+                </div>
+                <div class="feature-card glass-ultra">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>أداء عالي</h3>
+                    <p>سيرفر سريع ومستقر بدون تأخير مع دعم فني على مدار الساعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="store" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge glass-ultra"><i class="fas fa-store"></i> المتجر</div>
+                <h2 class="section-title">تسوّق الآن</h2>
+                <p class="section-desc">اختر منتجاتك وادعم السيرفر</p>
+            </div>
+            <div class="store-grid" id="store-grid"></div>
+        </div>
+    </section>
+
+    <section id="team" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge glass-ultra"><i class="fas fa-users-cog"></i> الفريق</div>
+                <h2 class="section-title">فريق الإمبراطورية</h2>
+            </div>
+            <div class="team-hierarchy" id="team-hierarchy"></div>
+        </div>
+    </section>
+
+    <section id="rules" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge glass-ultra"><i class="fas fa-gavel"></i> القوانين</div>
+                <h2 class="section-title">قوانين السيرفر والديسكورد</h2>
+            </div>
+            <div class="rules-unified" id="rules-unified"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Prime Empire" class="footer-logo-img">
+                    <span class="footer-logo-text">PRIME <span class="logo-accent">EMPIRE</span></span>
+                </div>
+                <div class="footer-links">
+                    <a href="https://discord.gg/prm" target="_blank" class="footer-discord"><i class="fab fa-discord"></i> انضم للديسكورد</a>
+                </div>
+                <p class="footer-copy">&copy; 2026 Prime Empire. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div class="toast" id="toast"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>
